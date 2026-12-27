@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grizlife 50 pack</title>
+<meta name="claude:search" content="A listening page for The 50 Pack, an independent British rap release by Grizlife from West Yorkshire. A torn kraft-paper poster with a black 50, a Pepsi blue swoosh and brush script tops the page, then a live radio-style session and a Side A, Side B and Extras tracklist that keeps playing with the screen locked or in the car. Pepsi blue, carbon black and warm cream with Space Grotesk and IBM Plex Mono type. Like a 90s mixtape poster, an independent rap label site or a music streaming page.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Grizlife">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="art/cover.jpg">
+<meta property="og:title" content="Grizlife · The 50 Pack">
+<meta property="og:description" content="50 tracks. One link. No middleman. Independent from West Yorkshire.">
+<meta property="og:image" content="https://grizlife.com/art/og.jpg">
+<meta property="og:url" content="https://grizlife.com/">
+<meta property="og:type" content="music.album">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://grizlife.com/art/og.jpg">
+<link rel="canonical" href="https://grizlife.com/">
+<link rel="icon" href="art/cover-256.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#0050ce;--blueL:#3d86f5;--blk:#111111;--blk2:#181818;--line:#262626;--cream:#e8d6b5;--ink:#f5f5f5;--warm:#f2ede4;--dim:#a0a0a0;--sg:"Space Grotesk",Inter,system-ui,sans-serif;--in:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--gut:24px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blk);color:var(--ink);font:16px/1.6 var(--in);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blueL);outline-offset:2px}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.02em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+@media(max-width:600px){:root{--gut:16px}}
+
+/* Masthead */
+.top{background:var(--blk);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;min-height:56px}
+.top .side{color:var(--dim)}.top .side:last-child{text-align:right}
+.logo{font:700 20px/1 var(--sg);letter-spacing:.22em;margin-right:-.22em;color:var(--ink);text-decoration:none;text-transform:uppercase}
+@media(max-width:640px){.top .wrap{grid-template-columns:1fr;justify-items:center;min-height:50px}.top .side{display:none}.logo{font-size:17px}}
+
+/* Broadcast ticker */
+.tick{display:flex;align-items:stretch;height:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;font:500 11.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.tick b{flex:none;display:flex;align-items:center;gap:7px;padding:0 var(--gut) 0 var(--gut);background:var(--blue);color:#fff;font-weight:500}
+.tick b i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s steps(1) infinite}
+.tick .run{flex:1;overflow:hidden;white-space:nowrap;display:flex;align-items:center}
+.tick .run div{display:inline-block;animation:tick 60s linear infinite;color:var(--ink);padding-left:18px}
+.tick .run span{padding-right:18px}.tick .run span.s{color:var(--blueL)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes blink{50%{opacity:.25}}
+
+/* Live bar */
+.onair{background:var(--blk2);border-bottom:1px solid var(--line)}
+.onair .wrap{display:flex;align-items:center;gap:14px;min-height:44px}
+.onair .lb{color:var(--blueL);display:flex;align-items:center;gap:8px}
+.onair .lb i,.live i{width:7px;height:7px;border-radius:50%;background:var(--blueL);animation:blink 1.6s steps(1) infinite}
+.onair .lt{display:flex;align-items:baseline;gap:10px;flex:1;overflow:hidden}
+.onair .lt .num{font:500 12px var(--mono);color:var(--dim)}
+.onair .lt .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 14px var(--sg);text-transform:uppercase;letter-spacing:.01em}
+.onair .lt .left{margin-left:auto;color:var(--dim);white-space:nowrap}
+.onair button{border:1px solid #3a3a3a;border-radius:5px;padding:0 12px;min-height:30px;white-space:nowrap;font:500 12px var(--mono);text-transform:uppercase}
+.onair button:hover{border-color:var(--ink)}
+.onair button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:560px){.onair .lt .left{display:none}.onair .lb span{display:none}}
+
+/* Hero: artwork + release info */
+.hero .wrap{padding-block:28px 40px}
+.poster{margin:0;border-radius:8px;overflow:hidden;background:var(--cream);aspect-ratio:1670/941;box-shadow:0 24px 60px #0009}
+.poster img{display:block;width:100%;height:100%;object-fit:contain}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:28px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.strap{font:500 clamp(24px,2.6vw,32px)/1.15 var(--sg);text-transform:uppercase;letter-spacing:-.005em;margin:0 0 8px;color:var(--ink)}
+.lede{font-size:16px;max-width:56ch;margin:0;color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{height:44px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:5px;font:500 14px var(--in);border:1px solid #3a3a3a;transition:background .15s,border-color .15s}
+.btn svg{width:14px;height:14px;fill:currentColor}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.btn.main:hover{background:#1663e0}
+.btn.alt:hover{border-color:var(--ink)}
+.btn.ico{padding:0 12px;color:var(--dim);font-size:13px}
+.btn.ico:hover{color:var(--ink)}
+.btn.ico svg{width:16px;height:16px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;color:var(--dim)}
+@media(max-width:860px){.info{grid-template-columns:1fr}}
+@media(max-width:600px){.hero .wrap{padding-block:16px 28px}.poster{border-radius:6px}.btn.ico span{display:none}.btn.ico{width:44px;padding:0;flex:none}.cta{flex-wrap:nowrap;gap:6px}.btn.main,.btn.alt{flex:1 1 auto;padding:0 10px;white-space:nowrap}}
+
+/* Info columns */
+.liner .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.liner .wrap>div{padding:4px 24px 0;border-left:1px solid var(--line)}
+.liner .wrap>div:first-child{padding-left:0;border-left:0}
+.liner h3{font:500 13px/1.3 var(--sg);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:var(--ink)}
+.liner p{margin:0;color:var(--dim);font-size:15px;line-height:1.55}
+@media(max-width:700px){.liner .wrap{grid-template-columns:1fr;gap:18px}.liner .wrap>div{padding:0;border:0}}
+
+/* Tracklist: Modern Underground */
+.tl-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-top:48px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tl-head h2{font:700 clamp(28px,3vw,34px)/1 var(--sg);letter-spacing:-.02em;text-transform:uppercase;margin:0}
+.tl-head .sum{display:block;margin-top:8px;color:var(--dim)}
+.tl-head input{font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:5px;height:40px;padding:0 12px;width:min(260px,100%)}
+.tl-head input::placeholder{color:var(--dim)}
+.tl-head input:focus{border-color:var(--blueL);outline:none}
+.preview{color:var(--dim);margin:10px 0 0}
+#list .side{display:flex;align-items:center;gap:12px;margin:24px 0 0;padding-bottom:6px;color:var(--dim);font:500 11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+#list .side b{font-weight:500;color:var(--ink)}
+#list .side span{margin-left:auto}
+ol{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid #ffffff0f;transition:background .25s}
+.row{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 56px 44px;gap:12px;align-items:center;text-align:left;min-height:60px;padding:8px 0;color:var(--warm)}
+.row:focus-visible{outline:2px solid var(--blueL);outline-offset:-2px}
+.row .n{font:500 13px/1 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.row .t{display:block;font:500 17.5px/1.3 var(--sg);letter-spacing:-.015em;color:var(--warm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .2s}
+.row .sub{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:3px;min-height:16px}
+.row .ft{font:500 13.5px/1.3 var(--sg);letter-spacing:-.01em;color:var(--dim)}
+.tag{font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.tag.lv{color:var(--blueL)}.tag.lv::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.np{background:var(--blue);color:#fff;padding:4px 6px 3px;border-radius:3px}
+.row .d{font:400 12.5px var(--mono);color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.row .pi{width:44px;height:44px;display:grid;place-items:center;color:var(--dim);border-radius:50%;transition:color .2s,background .2s,transform .1s}
+.row .pi svg{width:14px;height:14px;fill:currentColor}
+.row:hover{background:#ffffff05}.row:hover .pi,.row:focus-visible .pi{color:var(--warm)}.row:hover .n{color:var(--warm)}
+.row:active .pi{transform:scale(.94)}
+li.on{background:#151d2a;border-bottom-color:transparent}
+li.on .row{background:none}
+li.on .row .n{color:var(--blueL)}
+li.on .row .pi{color:#fff}
+li.on .row .pi i{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;transition:background .2s}
+li.on .row:hover .pi i{background:#1663e0}
+.row .pi i{display:contents}
+.badge{display:none}
+.wave{display:none;grid-template-columns:44px minmax(0,1fr) 56px 44px;gap:12px;align-items:center;padding:0 0 14px;animation:fade .35s ease}
+li.on .wave{display:grid}
+.wave .tm{font:400 12px var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.wave .tm:last-of-type{text-align:right}
+.wave canvas{display:block;width:100%;height:40px;cursor:pointer;touch-action:none}
+.wave canvas:focus-visible{outline:2px solid var(--blueL);outline-offset:3px}
+@keyframes fade{from{opacity:0}}
+li.on,li.on .row{margin:0}
+@media(min-width:601px){li.on{margin:0 -16px;padding:0 16px}}
+@media(max-width:600px){.row{grid-template-columns:28px minmax(0,1fr) 44px 44px;gap:8px;min-height:58px}.row .t{font-size:15.5px}.row .ft{font-size:12.5px}.wave{grid-template-columns:28px minmax(0,1fr) 44px 44px;gap:8px}li.on{margin:0 -16px;padding:0 16px}}
+
+.sign{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:48px}
+.sign h3{font:500 clamp(22px,2.4vw,28px)/1.15 var(--sg);text-transform:uppercase;margin:0}
+.sign p{margin:6px 0 0;color:var(--dim)}
+.sign a{background:var(--blue);color:#fff;text-decoration:none;height:44px;padding:0 18px;border-radius:5px;display:inline-flex;align-items:center;font-weight:600;font-size:14px}
+@media(max-width:600px){.sign{grid-template-columns:1fr}}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:24px 0 30px;color:var(--dim)}
+
+/* Player */
+#player{position:fixed;left:0;right:0;bottom:0;background:#111111f5;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+#prog{height:2px;background:var(--line)}#prog div{height:100%;width:0;background:var(--blueL)}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;min-height:62px;max-width:1240px;margin:0 auto;padding:0 var(--gut);gap:16px}
+.live{display:flex;align-items:center;gap:8px;color:var(--blueL)}
+.live.idle,.live.od{color:var(--ink)}
+.live.idle i{background:#555;animation:none}.live.od i{background:var(--ink);animation:none}
+.now{display:flex;align-items:baseline;gap:10px;overflow:hidden}
+.now .num{font:500 12px var(--mono);color:var(--blueL)}
+.now .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:500 15px var(--sg);text-transform:uppercase}
+.now .loc{color:var(--dim);margin-left:auto;padding-left:12px;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:2px}
+.ctl button{width:42px;height:42px;display:grid;place-items:center;color:#cfcfcf;border-radius:5px}
+.ctl button svg{width:20px;height:20px;fill:currentColor}
+.ctl button:hover{color:#fff}
+.ctl #play{background:var(--blue);color:#fff;width:46px;height:46px;margin:0 4px}
+.ctl .tog{color:#777}.ctl .tog[aria-pressed=true]{color:var(--blueL)}
+@media(max-width:820px){.now .loc{display:none}}
+@media(max-width:560px){.prow{gap:10px}.live span{display:none}.ctl .tog{display:none}}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 14px;border-radius:5px;font:500 12px var(--mono);opacity:0;transition:opacity .2s;pointer-events:none;z-index:7}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.tick .run div,.tick b i,.onair .lb i,.live i{animation:none}#toast,.btn{transition:none}}
+
+/* ===== Label type pass (OVO / XO feel): one neo-grotesk, regular weight, caps, space ===== */
+:root{--gro:"Helvetica Neue","Neue Haas Grotesk Display Pro","Neue Haas Grotesk Text Pro",Helvetica,"Inter Tight",Arial,sans-serif;--sg:var(--gro);--in:var(--gro);--mono:var(--gro);--blk:#000;--blk2:#060606;--line:#1f1f1f;--warm:#f2f2f2;--dim:#8f8f8f}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#000;font:400 15px/1.5 var(--gro);font-variant-numeric:tabular-nums;letter-spacing:0}
+.mono{font:400 11.5px/1.4 var(--gro);letter-spacing:.07em}
+.top{background:#000}
+.logo{font:500 17px/1 var(--gro);letter-spacing:.34em;margin-right:-.34em}
+.tick{font:400 11px/1 var(--gro);letter-spacing:.08em;border-color:var(--line)}
+.tick b{font-weight:400}
+.onair{background:#000}
+.onair .lt .num{font:400 11.5px var(--gro);letter-spacing:.04em}
+.onair .lt .tt{font:400 13px var(--gro);letter-spacing:.04em}
+.onair button{font:400 11px var(--gro);letter-spacing:.1em;border-radius:2px;border-color:#444;min-height:32px;padding:0 14px}
+.hero .wrap{padding-block:36px 72px}
+.poster{border-radius:2px;box-shadow:none}
+.info{display:block;margin-top:56px;padding-bottom:0;border-bottom:0}
+.strap{font:400 clamp(34px,8.6vw,72px)/1.02 var(--gro);letter-spacing:-.012em;margin:0;max-width:14ch}
+.lede{font:400 13px/1.45 var(--gro);text-transform:uppercase;letter-spacing:.015em;color:var(--warm);max-width:32ch;margin:44px 0 0 auto}
+@media(min-width:861px){.lede{margin-right:8%}}
+.cta{margin-top:52px}
+.btn{font:400 12px var(--gro);letter-spacing:.1em;text-transform:uppercase;border-radius:2px;height:48px;border-color:#444;padding:0 22px}
+.btn.main{font-weight:500}
+.btn.ico{color:var(--warm)}
+.meta{margin-top:18px}
+.liner .wrap{padding-block:28px 8px;border-top:1px solid var(--line)}
+.liner h3{font:400 11.5px/1.3 var(--gro);letter-spacing:.1em;margin-bottom:10px}
+.liner p{font:400 14px/1.55 var(--gro);color:var(--dim)}
+.tl-head{margin-top:110px;padding-bottom:22px;align-items:end}
+.tl-head h2{font:400 clamp(34px,8.6vw,72px)/1 var(--gro);letter-spacing:-.012em}
+.tl-head .sum{margin-top:14px;font-size:11.5px}
+.tl-head input{font:400 12px var(--gro);letter-spacing:.08em;border-radius:2px;height:44px}
+#list .side{font:400 11px var(--gro);letter-spacing:.1em;margin-top:40px;padding-bottom:10px}
+#list .side b{font-weight:400}
+.row{min-height:62px}
+.row .n{font:400 12px/1 var(--gro);letter-spacing:.02em}
+.row .t{font:400 16px/1.25 var(--gro);text-transform:uppercase;letter-spacing:.01em}
+.row .ft{font:400 12px/1.3 var(--gro);text-transform:uppercase;letter-spacing:.04em}
+.tag{font:400 10px/1 var(--gro);letter-spacing:.1em}
+.tag.np{border-radius:2px;font-weight:500}
+.row .d{font:400 12px var(--gro)}
+.wave .tm{font:400 11.5px var(--gro)}
+li{border-bottom-color:#ffffff12}
+li.on{background:#151d2a}
+.sign{border-radius:2px;margin-top:110px;padding:32px}
+.sign h3{font:400 clamp(28px,6vw,48px)/1.02 var(--gro);letter-spacing:-.01em}
+.sign p{font-size:14px}
+.sign a{border-radius:2px;font:500 12px var(--gro);letter-spacing:.1em;text-transform:uppercase;height:48px;padding:0 22px}
+footer{padding:48px 0 40px}
+#player{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
+.now .num{font:400 11.5px var(--gro)}
+.now .tt{font:400 13.5px var(--gro);letter-spacing:.04em}
+.ctl #play{border-radius:50%}
+#toast{font:400 12px var(--gro);letter-spacing:.06em;text-transform:uppercase;border-radius:2px}
+@media(max-width:600px){
+  .hero .wrap{padding-block:20px 56px}
+  .info{margin-top:44px}
+  .strap{font-size:clamp(34px,10.4vw,46px)}
+  .lede{margin:36px 0 0 auto;max-width:62%;font-size:12.5px}
+  .cta{margin-top:44px}
+  .btn{height:48px;font-size:11.5px;letter-spacing:.08em}
+  .tl-head{margin-top:88px}
+  .tl-head h2{font-size:clamp(34px,10.4vw,46px)}
+  .row .t{font-size:14.5px}
+  .row .ft{font-size:11px}
+  .liner .wrap{gap:26px}
+}
+/* Reveal on scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="side mono">Independent · West Yorkshire</div>
+    <a class="logo" href="#">Grizlife</a>
+    <div class="side mono">53.65°N 1.78°W</div>
+  </div>
+  <div class="tick" aria-hidden="true"><b><i></i>On air</b><div class="run"><div id="tk"></div></div></div>
+  <div class="onair">
+    <div class="wrap">
+      <div class="lb mono"><i></i><span>Live now</span></div>
+      <div class="lt"><span class="num" id="lnN">01</span><span class="tt" id="lnT">—</span><span class="left mono" id="lnL"></span></div>
+      <button id="goLive"><span id="goLiveT">Tune in</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <figure class="poster rv">
+      <img src="art/poster.jpg" alt="The 50 Pack by Grizlife: torn kraft paper poster with a black 50, a Pepsi blue swoosh and Pack in brush script" width="1670" height="941">
+    </figure>
+    <div class="info">
+      <div>
+        <h1 class="sr">The 50 Pack by Grizlife</h1>
+        <p class="strap rv">50 tracks. One link. No middleman.</p>
+        <p class="lede rv">An independent mixtape straight out of West Yorkshire. Tune in live or run it back from the beginning.</p>
+      </div>
+      <div>
+        <div class="cta rv">
+          <button class="btn main" id="tuneIn"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>Listen live</button>
+          <button class="btn alt" id="playAll">Play from 01</button>
+          <button class="btn ico" id="shufAll" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2z"/></svg><span>Shuffle</span></button>
+          <button class="btn ico" id="share" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg><span>Share</span></button>
+        </div>
+        <div class="meta mono"><span>Huddersfield, West Yorkshire</span><span id="cnt">50 tracks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="liner">
+  <div class="wrap rv">
+    <div><h3>The release</h3><p>Independent music. Straight from the artist.</p></div>
+    <div><h3>The session</h3><p>Tune in live or listen at your own pace.</p></div>
+    <div><h3>Est. in the North</h3><p>Huddersfield, West Yorkshire.<br>Ad astra per aspera.</p></div>
+  </div>
+</section>
+
+<main class="wrap" id="tracklist">
+  <div class="tl-head rv"><h2>Tracklist / <span id="cntN">50</span><span class="sum mono" id="cnt2">50 songs</span></h2><input id="q" type="search" placeholder="Search tracks" aria-label="Search tracks"></div>
+  <p class="preview mono" id="demo" hidden>Preview: placeholder names. Each track plays a short test beat until the real MP3s are in.</p>
+  <div id="list"></div>
+  <div class="sign rv" id="connect">
+    <div><h3>Stay locked in.</h3><p>New drops, the album and the mixtape. Links and sign-up go here.</p></div>
+    <a href="#connect">Follow Grizlife</a>
+  </div>
+  <footer class="mono"><span>Est. in the North.</span><span>Ad astra per aspera</span><span>Grizlife © <span id="yr"></span></span></footer>
+</main>
+
+<div id="player">
+  <div id="prog"><div id="pb"></div></div>
+  <div class="prow">
+    <div class="live mono idle" id="live"><i></i><span id="liveT">Ready</span></div>
+    <div class="now"><span class="num" id="nowN">—</span><span class="tt" id="nowT">Pick a track</span><span class="loc mono">Huddersfield</span></div>
+    <div class="ctl">
+      <button class="tog" id="shuf" aria-pressed="false" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2z"/></svg></button>
+      <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4v16l13-8z"/></svg></button>
+      <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zm10-12v12h2V6z"/></svg></button>
+      <button class="tog" id="rep" aria-pressed="false" aria-label="Repeat track"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<audio id="au" preload="metadata"></audio>
+
+<!-- tracks.js sets window.TRACKS. Without it the page runs in preview mode. -->
+<script src="tracks.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const au=$('au'),list=$('list');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>!isFinite(s)?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const pad=n=>String(n).padStart(2,'0');
+const DEMO=!Array.isArray(window.TRACKS)||!window.TRACKS.length;
+const ARTIST='Grizlife';
+const tracks=DEMO?Array.from({length:50},()=>({title:'Track title',file:''})):window.TRACKS;
+const MAIN=Math.min(50,tracks.length),HALF=Math.ceil(MAIN/2);
+$('demo').hidden=!DEMO;$('yr').textContent=new Date().getFullYear();
+$('cnt').textContent=tracks.length+' tracks';{const m=Math.round(tracks.reduce((a,t)=>a+(t.secs||0),0)/60);$('cntN').textContent=MAIN;$('cnt2').textContent=MAIN+' songs'+(tracks.length>MAIN?' + '+(tracks.length-MAIN)+' extras':'')+(m?', '+(m>=60?Math.floor(m/60)+' hr '+(m%60)+' min':m+' min'):'')}
+const store={get(k){try{return JSON.parse(localStorage.getItem('gl50.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('gl50.'+k,JSON.stringify(v))}catch(e){}}};
+
+
+// Broadcast ticker
+{const s=['Grizlife — The 50 Pack','Out now','Huddersfield, West Yorkshire','Live around the clock'].map(x=>`<span>${x}</span><span class="s">●</span>`).join('');$('tk').innerHTML=s+s}
+
+let i=-1,order=[...tracks.keys()],shuffle=false,mode='';
+// Live session: the pack loops around the clock from a fixed start, so everyone tuned in hears the same track at the same moment.
+const EPOCH=Date.UTC(2026,11,1);
+const lenOf=t=>{if(t.secs)return t.secs;const m=/^(\d+):(\d\d)$/.exec(t.length||'');return m?+m[1]*60+ +m[2]:(DEMO?20:180)};
+const LENS=tracks.map(lenOf),TOTAL=LENS.reduce((a,b)=>a+b,0);
+function liveNow(){let x=((Date.now()-EPOCH)/1000)%TOTAL;for(let k=0;k<LENS.length;k++){if(x<LENS[k])return{k,at:x,left:LENS[k]-x};x-=LENS[k]}return{k:0,at:0,left:LENS[0]}}
+let liveK=-1;
+function liveTick(){
+  const l=liveNow(),t=tracks[l.k];
+  $('lnN').textContent=pad(l.k+1);$('lnT').textContent=t.title+(t.artist?' ft. '+t.artist:'');$('lnL').textContent=fmt(l.left)+' left';
+  const on=mode==='live'&&!au.paused;
+  $('goLive').classList.toggle('on',on);$('goLiveT').textContent=on?"You're live":'Tune in';
+  if(l.k!==liveK){liveK=l.k;render()}
+}
+function tuneIn(){const l=liveNow();load(l.k,true,l.at,true)}
+function setTag(){
+  const el=$('live'),playing=!au.paused;
+  el.classList.toggle('idle',!playing);el.classList.toggle('od',mode==='od');
+  $('liveT').textContent=!playing?(i<0?'Ready':'Paused'):mode==='live'?'Live':'On demand';
+}
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15c0 .8.9 1.3 1.6.8l11.2-7.5a1 1 0 0 0 0-1.6L8.6 3.7C7.9 3.2 7 3.7 7 4.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+
+function item(t,k){
+  const on=k===i,playing=on&&!au.paused;
+  const tags=(t.artist?`<span class="ft">ft. ${esc(t.artist)}</span>`:'')+(on&&playing&&mode==='od'?'<span class="tag np">Now playing</span>':'')+(k===liveK?'<span class="tag lv">Live now</span>':'');
+  return `<li class="${on?'on':''}"><button class="row" data-k="${k}" aria-label="${playing?'Pause':'Play'} ${esc(t.title)}"><span class="n">${pad(k+1)}</span><span><span class="t">${esc(t.title)}</span>${tags?`<span class="sub">${tags}</span>`:''}</span><span class="d">${esc(t.length||'')}</span><span class="pi" aria-hidden="true"><i>${playing?PAUSE:PLAY}</i></span></button>
+  ${on?`<div class="wave"><span></span><div style="display:flex;align-items:center;gap:12px;grid-column:2/4"><span class="tm" id="wc">${fmt(au.currentTime)}</span><canvas id="wv" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas><span class="tm" id="wd">${esc(t.length||fmt(au.duration))}</span></div></div>`:''}</li>`;
+}
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  const hit=(t,k)=>!q||(t.title+' '+(t.artist||'')+' '+(k+1)).toLowerCase().includes(q);
+  const side=(name,from,to)=>{const rows=tracks.slice(from,to).map((t,j)=>hit(t,from+j)?item(t,from+j):'').join('');
+    return rows?`<div class="side"><b>${name}</b><span>${pad(from+1)}–${pad(to)}</span></div><ol>${rows}</ol>`:''};
+  list.innerHTML=side('Side A',0,HALF)+side('Side B',HALF,MAIN)+(tracks.length>MAIN?side('Extras',MAIN,tracks.length):'');
+  drawWave();
+}
+
+// Preview only: a short test beat so the player can be tried before the MP3s arrive.
+async function demoBeat(k){
+  const sr=22050,len=20,ctx=new OfflineAudioContext(1,sr*len,sr),beat=60/(80+(k*7)%60);
+  for(let t=0;t<len;t+=beat/2){
+    const o=ctx.createOscillator(),g=ctx.createGain(),kick=Math.round(t/beat*2)%2===0;
+    o.frequency.setValueAtTime(kick?120:900+k*20,t);o.frequency.exponentialRampToValueAtTime(kick?40:600,t+.12);
+    g.gain.setValueAtTime(kick?.9:.15,t);g.gain.exponentialRampToValueAtTime(.001,t+(kick?.3:.05));
+    o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.35);
+  }
+  const b=(await ctx.startRendering()).getChannelData(0),buf=new ArrayBuffer(44+b.length*2),v=new DataView(buf);
+  const w=(o,s)=>[...s].forEach((c,j)=>v.setUint8(o+j,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+b.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,b.length*2,true);
+  b.forEach((s,j)=>v.setInt16(44+j*2,Math.max(-1,Math.min(1,s))*32767,true));
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+}
+
+async function load(k,autoplay=true,at=0,live=false){
+  if(autoplay)wakeAudio();sm=[];
+  i=k;mode=live?'live':'od';const t=tracks[k];
+  $('nowN').textContent=pad(k+1);$('nowT').textContent=t.title+(t.artist?' ft. '+t.artist:'');
+  document.title=t.title+' · Grizlife 50 pack';
+  if(au.src.startsWith('blob:'))URL.revokeObjectURL(au.src);
+  au.src=DEMO?await demoBeat(k):t.file;
+  if(at)au.addEventListener('loadedmetadata',()=>{au.currentTime=at},{once:true});
+  render();setTag();liveTick();if(!live)store.set('last',{k,at:0});
+  if('mediaSession' in navigator){
+    navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist?ARTIST+' ft. '+t.artist:ARTIST,album:live?'The 50 Pack · Live':'The 50 Pack',
+      artwork:DEMO?[]:ART});
+    navigator.mediaSession.playbackState=autoplay?'playing':'paused';
+  }
+  if(autoplay)au.play().catch(()=>{});
+}
+function step(d){
+  if(i<0)return load(order[0]);
+  const p=order.indexOf(i)+d;
+  if(p>=order.length)return load(order[0],false);
+  load(order[p<0?order.length-1:p]);
+}
+function setShuffle(on){
+  shuffle=on;$('shuf').setAttribute('aria-pressed',on);
+  order=[...tracks.keys()];
+  if(on){for(let a=order.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[order[a],order[b]]=[order[b],order[a]]}
+    if(i>=0){order.splice(order.indexOf(i),1);order.unshift(i)}}
+}
+
+// ---- Audio-reactive waveform ----
+// Uses the page's one <audio> element through a single AudioContext + AnalyserNode.
+// iPhone/iPad Safari stops Web-Audio-routed playback when the screen locks, so there we keep the
+// static waveform to protect background listening. Reduced-motion users also get the static one.
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let actx=null,an=null,fd=null,raf=0,sm=[];
+function initAudio(){
+  if(actx||IOS)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{actx=new AC();const src=actx.createMediaElementSource(au);an=actx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.72;
+    src.connect(an);an.connect(actx.destination);fd=new Uint8Array(an.frequencyBinCount);}catch(e){actx=null;an=null}
+}
+function wakeAudio(){initAudio();if(actx&&actx.state!=='running')actx.resume().catch(()=>{})}
+const shapeCache={};
+function shape(k,n){const key=k+':'+n;if(shapeCache[key])return shapeCache[key];let seed=k*97+13;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  return shapeCache[key]=Array.from({length:n},(_,j)=>.25+.75*Math.abs(Math.sin(j/6+k)*.6+Math.sin(j/2.3+k*2)*.25)*(.6+r()*.4))}
+const live=()=>an&&!RM.matches&&!au.paused&&document.visibilityState==='visible';
+function drawWave(){
+  const c=$('wv');if(!c||i<0)return;
+  const dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(!w)return;
+  if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const bw=2,gap=2,n=Math.max(20,Math.floor((w+gap)/(bw+gap))),base=shape(i,n);
+  const f=au.duration?au.currentTime/au.duration:0,cut=f*n;
+  const react=live();
+  if(react){an.getByteFrequencyData(fd)}
+  if(sm.length!==n)sm=new Array(n).fill(0);
+  const lo=2,hi=Math.min(fd?fd.length-1:0,Math.round(fd?fd.length*.75:0));
+  for(let j=0;j<n;j++){
+    let e=0;
+    if(react){ // log-spaced bins: left = bass/kick, middle = vocals/instruments, right = hats/percussion
+      const a=Math.floor(lo*Math.pow(hi/lo,j/n)),b=Math.max(a+1,Math.floor(lo*Math.pow(hi/lo,(j+1)/n)));
+      let m=0;for(let q=a;q<b;q++)m=Math.max(m,fd[q]);e=Math.pow(m/255,1.4);
+    }
+    sm[j]+=((react?e:0)-sm[j])*(react?.35:.12);
+    const amp=react||sm[j]>.01?.32*base[j]+.68*Math.max(sm[j],base[j]*.25):base[j]*.8;
+    const bh=Math.max(2,amp*h);
+    if(j<cut){const t=Math.min(1,sm[j]*1.3);g.fillStyle=`rgb(${Math.round(0+61*t)},${Math.round(80+54*t)},${Math.round(206+39*t)})`}
+    else g.fillStyle='rgba(242,237,228,.18)';
+    g.fillRect(j*(bw+gap),(h-bh)/2,bw,bh);
+  }
+  c.setAttribute('aria-valuenow',Math.round(f*100));
+  const wc=$('wc');if(wc)wc.textContent=fmt(au.currentTime);
+  const wd=$('wd');if(wd&&au.duration)wd.textContent=fmt(au.duration);
+}
+function loop(){drawWave();raf=(live()||sm.some(v=>v>.01))&&!au.paused?requestAnimationFrame(loop):0}
+function startLoop(){if(!raf&&live())raf=requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){startLoop();drawWave()}});
+addEventListener('resize',()=>drawWave());
+function seekTo(c,x){if(!au.duration)return;const r=c.getBoundingClientRect();au.currentTime=Math.max(0,Math.min(1,(x-r.left)/r.width))*au.duration;if(mode==='live'){mode='od';setTag()}drawWave()}
+list.addEventListener('pointerdown',e=>{const c=e.target.closest('#wv');if(!c)return;seekTo(c,e.clientX);c.setPointerCapture(e.pointerId);
+  const mv=ev=>seekTo(c,ev.clientX),up=()=>{c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up)};c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up)});
+list.addEventListener('keydown',e=>{const c=e.target.closest('#wv');if(!c||!au.duration)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();au.currentTime=Math.max(0,Math.min(au.duration,au.currentTime+(e.key==='ArrowRight'?5:-5)));if(mode==='live'){mode='od';setTag()}drawWave()}});
+
+list.addEventListener('click',e=>{
+  if(e.target.closest('#wv'))return;
+  const b=e.target.closest('.row');if(!b)return;
+  const k=+b.dataset.k;wakeAudio();if(k===i){au.paused?au.play().catch(()=>{}):au.pause()}else load(k);
+});
+$('q').addEventListener('input',render);
+$('play').addEventListener('click',()=>{wakeAudio();if(i<0||(mode==='live'&&au.paused))return tuneIn();au.paused?au.play().catch(()=>{}):au.pause()});
+$('goLive').addEventListener('click',()=>{mode==='live'&&!au.paused?au.pause():tuneIn()});
+$('tuneIn').addEventListener('click',tuneIn);
+$('next').addEventListener('click',()=>step(1));
+$('prev').addEventListener('click',()=>au.currentTime>3?au.currentTime=0:step(-1));
+$('shuf').addEventListener('click',()=>setShuffle(!shuffle));
+$('rep').addEventListener('click',e=>{au.loop=!au.loop;e.currentTarget.setAttribute('aria-pressed',au.loop)});
+$('playAll').addEventListener('click',()=>{setShuffle(false);load(0)});
+$('shufAll').addEventListener('click',()=>{i=-1;setShuffle(true);load(order[0])});
+$('share').addEventListener('click',async()=>{
+  const url=location.href.split('#')[0]+(i>=0?'#t'+(i+1):'');
+  try{if(navigator.share)await navigator.share({title:'Grizlife · The 50 Pack',url});else{await navigator.clipboard.writeText(url);toast('Link copied')}}
+  catch(e){try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(_){toast(url)}}
+});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+
+au.addEventListener('play',()=>{if(actx&&actx.state!=='running')actx.resume().catch(()=>{});render();startLoop();$('pi').innerHTML='<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';$('play').setAttribute('aria-label','Pause');setTag();liveTick()});
+au.addEventListener('pause',()=>{render();$('pi').innerHTML='<path d="M7 4v16l13-8z"/>';$('play').setAttribute('aria-label','Play');setTag();liveTick()});
+au.addEventListener('ended',()=>mode==='live'?tuneIn():step(1));
+au.addEventListener('error',()=>{if(au.src){toast('Could not load this track, skipping');setTimeout(()=>step(1),1200)}});
+let saved=0;
+au.addEventListener('timeupdate',()=>{
+  const f=au.duration?au.currentTime/au.duration:0;
+  $('pb').style.width=(f*100)+'%';
+  if(!raf)drawWave();
+  if(mode==='od'&&Math.abs(au.currentTime-saved)>5){saved=au.currentTime;store.set('last',{k:i,at:saved})}
+  if('mediaSession' in navigator&&au.duration&&navigator.mediaSession.setPositionState)
+    try{navigator.mediaSession.setPositionState({duration:au.duration,position:au.currentTime,playbackRate:1})}catch(e){}
+});
+
+// Lock screen, headphones and car controls
+const ART=[[256,'art/cover-256.jpg'],[512,'art/cover-512.jpg'],[1000,'art/cover.jpg']].map(([z,f])=>({src:new URL(f,location.href).href,sizes:z+'x'+z,type:'image/jpeg'}));
+if('mediaSession' in navigator){
+  au.addEventListener('play',()=>{navigator.mediaSession.playbackState='playing'});
+  au.addEventListener('pause',()=>{navigator.mediaSession.playbackState='paused'});
+  const m=navigator.mediaSession,h=(a,f)=>{try{m.setActionHandler(a,f)}catch(e){}};
+  h('play',()=>{wakeAudio();mode==='live'?tuneIn():au.play()});h('pause',()=>au.pause());
+  h('nexttrack',()=>step(1));h('previoustrack',()=>step(-1));
+  h('seekto',d=>{au.currentTime=d.seekTime});
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.code==='Space'){e.preventDefault();$('play').click()}
+  if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);
+});
+
+
+// Reveal-on-scroll and desktop inertia scroll
+(()=>{
+  const els=[...document.querySelectorAll('.rv')];
+  if(RM.matches||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));}
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e));}
+  if(RM.matches||!matchMedia('(pointer:fine)').matches)return;
+  let y=scrollY,ty=scrollY,run=0;
+  const max=()=>document.documentElement.scrollHeight-innerHeight;
+  const tick=()=>{y+=(ty-y)*.12;if(Math.abs(ty-y)<.5){y=ty;run=0;document.documentElement.style.scrollBehavior=''}window.scrollTo(0,y);if(run)requestAnimationFrame(tick)};
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.defaultPrevented||e.target.closest('input,#wv'))return;
+    e.preventDefault();if(!run){y=scrollY;ty=scrollY}
+    ty=Math.max(0,Math.min(max(),ty+e.deltaY*(e.deltaMode===1?32:1)));
+    if(!run){run=1;document.documentElement.style.scrollBehavior='auto';requestAnimationFrame(tick)}
+  },{passive:false});
+  addEventListener('scroll',()=>{if(!run){y=ty=scrollY}},{passive:true});
+})();
+// Start: a #t12 link opens that track; otherwise pick up where the listener left off.
+const m=location.hash.match(/^#t(\d+)$/),last=store.get('last');
+if(m&&tracks[m[1]-1])load(m[1]-1,false);
+else if(last&&tracks[last.k]&&!DEMO)load(last.k,false,last.at);
+render();liveTick();setInterval(liveTick,1000);
+}
+</script>
+</body>
+</html>
