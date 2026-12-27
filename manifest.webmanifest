@@ -1,0 +1,9 @@
+{
+ "name": "Grizlife · The 50 Pack",
+ "short_name": "Grizlife",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#004b93",
+ "theme_color": "#004b93",
+ "icons": [{"src": "art/cover.jpg", "sizes": "1000x1000", "type": "image/jpeg"}]
+}
