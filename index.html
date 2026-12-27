@@ -503,7 +503,8 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');cle
 au.addEventListener('play',()=>{if(actx&&actx.state!=='running')actx.resume().catch(()=>{});render();startLoop();$('pi').innerHTML='<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';$('play').setAttribute('aria-label','Pause');setTag();liveTick()});
 au.addEventListener('pause',()=>{render();$('pi').innerHTML='<path d="M7 4v16l13-8z"/>';$('play').setAttribute('aria-label','Play');setTag();liveTick()});
 au.addEventListener('ended',()=>mode==='live'?tuneIn():step(1));
-au.addEventListener('error',()=>{if(au.src){toast('Could not load this track, skipping');setTimeout(()=>step(1),1200)}});
+let fails=0;au.addEventListener('playing',()=>{fails=0});
+au.addEventListener('error',()=>{if(!au.src)return;fails++;if(fails>=3){fails=0;toast('Tracks are not loading. Check the connection and try again');return}toast('Could not load this track, skipping');setTimeout(()=>step(1),1200)});
 let saved=0;
 au.addEventListener('timeupdate',()=>{
   const f=au.duration?au.currentTime/au.duration:0;
