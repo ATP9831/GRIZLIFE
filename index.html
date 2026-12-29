@@ -240,6 +240,20 @@ footer{padding:48px 0 40px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+
+/* Klaviyo sign-up */
+.sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:min(440px,100%)}
+.sub input{height:48px;background:transparent;border:1px solid #444;border-radius:2px;color:var(--ink);font:400 13px var(--gro);letter-spacing:.06em;text-transform:uppercase;padding:0 14px}
+.sub input::placeholder{color:var(--dim)}
+.sub input:focus{border-color:var(--blueL);outline:none}
+.sub button{height:48px;padding:0 22px;background:var(--blue);color:#fff;border-radius:2px;font:500 12px var(--gro);letter-spacing:.1em;text-transform:uppercase;transition:background .15s}
+.sub button:hover{background:#1663e0}.sub button:disabled{opacity:.6;cursor:default}
+.subMsg{grid-column:1/-1;margin:2px 0 0;min-height:18px;font:400 11.5px/1.4 var(--gro);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.subMsg.ok{color:var(--blueL)}.subMsg.err{color:#ff8a7a}
+.sub.done input,.sub.done button{display:none}
+@media(max-width:600px){.sub{width:100%}}
+.lede{max-width:40ch}.lede .tag-line{display:block;margin-top:14px;color:var(--blueL)}
+@media(max-width:600px){.lede{max-width:80%}}
 </style>
 </head>
 <body>
@@ -268,7 +282,7 @@ footer{padding:48px 0 40px}
       <div>
         <h1 class="sr">The 50 Pack by Grizlife</h1>
         <p class="strap rv">50 tracks. One link. No middleman.</p>
-        <p class="lede rv">An independent mixtape straight out of West Yorkshire. Tune in live or run it back from the beginning.</p>
+        <p class="lede rv">The 50 Pack Playlist is a collection of music made over the years, from lost files and unreleased tracks to freestyles straight from the vault. Each track represents a different chapter of my journey, bringing the past and present together.<span class="tag-line">50 tracks. One journey.</span></p>
       </div>
       <div>
         <div class="cta rv">
@@ -296,8 +310,13 @@ footer{padding:48px 0 40px}
   <p class="preview mono" id="demo" hidden>Preview: placeholder names. Each track plays a short test beat until the real MP3s are in.</p>
   <div id="list"></div>
   <div class="sign rv" id="connect">
-    <div><h3>Stay locked in.</h3><p>New drops, the album and the mixtape. Links and sign-up go here.</p></div>
-    <a href="#connect">Follow Grizlife</a>
+    <div><h3>Stay locked in.</h3><p>New drops, the album and the mixtape. Straight to your inbox.</p></div>
+    <form class="sub" id="subForm" novalidate>
+      <label class="sr" for="subEmail">Email address</label>
+      <input id="subEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
+      <button type="submit" id="subBtn">Sign up</button>
+      <p class="subMsg" id="subMsg" role="status" aria-live="polite"></p>
+    </form>
   </div>
   <footer class="mono"><span>Est. in the North.</span><span>Ad astra per aspera</span><span>Grizlife © <span id="yr"></span></span></footer>
 </main>
@@ -532,6 +551,29 @@ document.addEventListener('keydown',e=>{
 });
 
 
+
+// Email sign-up (Klaviyo). Fill in the two values below to switch it on.
+const KLAVIYO_PUBLIC_KEY='Tmf6be';   // Klaviyo: Settings → API keys → Public API key / Site ID (6 characters)
+const KLAVIYO_LIST_ID='XGfagA';      // Klaviyo: Audience → Lists & segments → your list → Settings → List ID
+(()=>{
+  const f=$('subForm'),em=$('subEmail'),btn=$('subBtn'),msg=$('subMsg');if(!f)return;
+  const say=(t,c)=>{msg.textContent=t;msg.className='subMsg'+(c?' '+c:'')};
+  if(store.get('subbed')){f.classList.add('done');say("You're on the list.",'ok')}
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();const v=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){say('Enter a valid email address','err');em.focus();return}
+    if(!KLAVIYO_PUBLIC_KEY||!KLAVIYO_LIST_ID){say('Sign-up opens soon','err');return}
+    btn.disabled=true;say('Signing you up...');
+    try{
+      const r=await fetch('https://a.klaviyo.com/client/subscriptions?company_id='+encodeURIComponent(KLAVIYO_PUBLIC_KEY),{
+        method:'POST',headers:{'Content-Type':'application/vnd.api+json',revision:'2025-07-15'},
+        body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'grizlife.com 50 Pack',profile:{data:{type:'profile',attributes:{email:v}}}},relationships:{list:{data:{type:'list',id:KLAVIYO_LIST_ID}}}}})});
+      if(r.status===202||r.ok){store.set('subbed',1);f.classList.add('done');say("You're on the list. Check your inbox.",'ok')}
+      else{say('Something went wrong. Try again','err')}
+    }catch(_){say('No connection. Try again','err')}
+    btn.disabled=false;
+  });
+})();
 // Reveal-on-scroll and desktop inertia scroll
 (()=>{
   const els=[...document.querySelectorAll('.rv')];
